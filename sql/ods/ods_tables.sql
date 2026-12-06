@@ -34,9 +34,8 @@ PARTITIONED BY (month)
 LOCATION '/user/hive/warehouse/tlc.db/ods_hvfhv_trip'
 COMMENT 'ODS: NYC TLC 网约车行程原始数据，按文件月份分区';
 
--- 登记已上传的两个月份分区
-ALTER TABLE tlc.ods_hvfhv_trip ADD IF NOT EXISTS PARTITION (month = '2024-12');
-ALTER TABLE tlc.ods_hvfhv_trip ADD IF NOT EXISTS PARTITION (month = '2025-01');
+-- 根据月份创建表
+ALTER TABLE tlc.ods_hvfhv_trip ADD IF NOT EXISTS PARTITION (month = '${month}');
 
 -- 区域对照表原始数据
 CREATE TABLE IF NOT EXISTS tlc.ods_taxi_zone (

@@ -54,6 +54,27 @@ services:
     volumes:
       - "./docker/metastore/conf:/hive_custom_conf:ro"
 
+
+  dolphinscheduler:
+    build: ./docker/dolphinscheduler
+    image: tlc-dolphinscheduler:1.0
+    container_name: dolphinscheduler
+    hostname: dolphinscheduler
+    ports:
+      - "12345:12345"
+      
+    environment:
+      DATABASE: postgresql
+      SPRING_PROFILES_ACTIVE: postgresql
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/dolphinscheduler
+      SPRING_DATASOURCE_USERNAME: hive
+      SPRING_DATASOURCE_PASSWORD: password
+      
+    volumes:
+      - "./sql:/sql:ro"
+    mem_limit: 4g                                          # 4g
+
 volumes:
   hadoop_data:
   hive_db:
+
